@@ -1,0 +1,12 @@
+default:
+  target: prod
+  outputs:
+    prod:
+      type: snowflake
+      account: not-needed
+      user: not-needed
+      role: ACCOUNTADMIN
+      warehouse: COMPUTE_WH
+      database: MERIDIAN_PROD
+      schema: DBT_AMANEKURTHI
+      threads: 4
