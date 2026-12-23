@@ -10,7 +10,7 @@ select * from {{ ref('int_transactions_enriched') }}
 {% if is_incremental() %}
   -- look back a few days to catch late-arriving rows
   where loaded_at > (
-      select {{ dbt.dateadd('day', -var('late_arriving_days'), 'max(loaded_at)') }}
+      select {{ dbt.dateadd('day', -var('late_arriving_days',3), 'max(loaded_at)') }}
       from {{ this }}
   )
 {% endif %}
